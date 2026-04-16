@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4c1d95" />
+  <title>BRASILEILÃO — Leilões Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="screen screen--active" id="screen-home" data-screen="home">
+      <header class="top-header">
+        <div class="brand">
+          <span class="brand__icon" aria-hidden="true">&#x1F528;</span>
+          <span class="brand__text">BRASILEILÃO</span>
+        </div>
+      </header>
+
+      <div class="hero-banner">
+        <div class="hero-banner__visual" aria-hidden="true"></div>
+        <p class="hero-banner__tag">OS MELHORES LEIL&Otilde;ES DO BRASIL!</p>
+        <button type="button" class="btn btn--primary btn--block hero-banner__cta" id="hero-participe">PARTICIPE!</button>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search" for="search-home">
+          <span class="search__icon" aria-hidden="true">&#x1F50D;</span>
+          <input id="search-home" type="search" placeholder="Buscar leilões..." autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="categories">
+        <button type="button" class="cat-pill cat-pill--active" data-cat="veiculos">
+          <span class="cat-pill__ico">&#x1F697;</span>
+          <span>Veículos</span>
+        </button>
+        <button type="button" class="cat-pill" data-cat="eletro">
+          <span class="cat-pill__ico">&#x1F4FA;</span>
+          <span>Eletro-domésticos</span>
+        </button>
+        <button type="button" class="cat-pill" data-cat="oportunidades">
+          <span class="cat-pill__ico">&#x2B50;</span>
+          <span>Oportunidades</span>
+        </button>
+        <button type="button" class="cat-pill" data-cat="diversos">
+          <span class="cat-pill__ico">&#x1F4E6;</span>
+          <span>Diversos</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">Leilões em Destaque</h2>
+      <ul class="card-list card-list--compact" id="featured-list"></ul>
+    </section>
+
+    <section class="screen screen--auctions" id="screen-auctions" data-screen="auctions">
+      <header class="page-header">
+        <h1 class="page-header__title">LEIL&Otilde;ES DE VE&Iacute;CULOS</h1>
+        <label class="search search--tight" for="search-vehicles">
+          <span class="search__icon" aria-hidden="true">&#x1F50D;</span>
+          <input id="search-vehicles" type="search" placeholder="Buscar veículos..." autocomplete="off" />
+        </label>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tabs__btn tabs__btn--active" role="tab" aria-selected="true" data-tab="ongoing">Em Andamento</button>
+        <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-tab="finished">Finalizados</button>
+      </div>
+
+      <ul class="card-list card-list--large" id="auction-list"></ul>
+
+      <button type="button" class="fab fab--ask" id="fab-ask" title="Perguntar">Perguntar</button>
+    </section>
+
+    <section class="screen" id="screen-detail" data-screen="detail">
+      <div class="detail-hero">
+        <button type="button" class="btn-back" id="detail-back" aria-label="Voltar">←</button>
+        <img id="detail-image" src="" alt="" class="detail-hero__img" width="400" height="240" />
+      </div>
+      <div class="detail-body">
+        <h2 class="detail-title" id="detail-title"></h2>
+        <p class="detail-price" id="detail-price"></p>
+
+        <div class="bid-box">
+          <label class="bid-box__captcha">
+            <span class="bid-box__label">Confirme: <strong id="captcha-q"></strong></span>
+            <input type="text" id="captcha-answer" inputmode="numeric" autocomplete="off" placeholder="?" />
+          </label>
+          <div class="bid-box__row">
+            <div>
+              <span class="bid-box__small">Lance atual</span>
+              <span class="bid-box__amount" id="detail-bid-display"></span>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-bid">DAR LANCE</button>
+          </div>
+        </div>
+
+        <h3 class="subheading">Detalhes do Leilão</h3>
+        <dl class="detail-specs" id="detail-specs"></dl>
+
+        <h3 class="subheading">Catálogo de fotos</h3>
+        <div class="thumb-row" id="detail-thumbs"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-favorites" data-screen="favorites">
+      <header class="top-header top-header--center">
+        <div class="brand">
+          <span class="brand__icon" aria-hidden="true">&#x1F528;</span>
+          <span class="brand__text">FAVORITOS</span>
+        </div>
+      </header>
+      <ul class="card-list card-list--fav" id="favorites-list"></ul>
+      <p class="empty-msg" id="favorites-empty" hidden>Nenhum favorito ainda. Toque na estrela nos leilões.</p>
+    </section>
+
+    <section class="screen" id="screen-news" data-screen="news">
+      <header class="page-header">
+        <h1 class="page-header__title">NOTÍCIAS</h1>
+      </header>
+      <article class="news-card">
+        <h2>Leilões verdes ganham espaço</h2>
+        <p>Plataformas investem em transparência e inspeção veicular para compradores de todo o Brasil.</p>
+      </article>
+      <article class="news-card">
+        <h2>Dicas para o primeiro arremate</h2>
+        <p>Documentação, visita ao pátio e orçamento extra: confira o que não pode faltar.</p>
+      </article>
+    </section>
+
+    <section class="screen" id="screen-account" data-screen="account">
+      <header class="page-header">
+        <h1 class="page-header__title">MINHA CONTA</h1>
+      </header>
+      <div class="account-card">
+        <p class="account-card__name">Visitante</p>
+        <p class="account-card__hint">Demonstração — cadastro e login seriam integrados ao backend.</p>
+        <button type="button" class="btn btn--outline">Entrar</button>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Principal">
+      <button type="button" class="bottom-nav__item bottom-nav__item--active" data-nav="home">
+        <span class="bottom-nav__ico" aria-hidden="true">&#x1F3E0;</span>
+        <span>Leilões</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="favorites">
+        <span class="bottom-nav__ico" aria-hidden="true">&#x2B50;</span>
+        <span>Favoritos</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="news">
+        <span class="bottom-nav__ico" aria-hidden="true">&#x1F4F0;</span>
+        <span>Notícias</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="account">
+        <span class="bottom-nav__ico" aria-hidden="true">&#x1F464;</span>
+        <span>Conta</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
